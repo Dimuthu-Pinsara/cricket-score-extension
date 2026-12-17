@@ -1,0 +1,18 @@
+# Local provider credentials
+.env
+.env.*
+!.env.example
+
+# Local request budget and its atomic write file
+/.cricapi-usage.json
+/.cricapi-usage.json.tmp
+
+# Chrome extension signing keys and packaged builds
+*.pem
+*.crx
+
+# Local development files
+.DS_Store
+node_modules/
+coverage/
+*.log

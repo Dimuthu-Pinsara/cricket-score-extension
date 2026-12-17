@@ -1,0 +1,21 @@
+name: Extension checks
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check extension scripts
+        run: |
+          for script in extension/*.js; do
+            node --check "$script" || exit 1
+          done
+      - name: Test the backend
+        run: node --test server/*.test.mjs
